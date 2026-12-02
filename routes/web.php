@@ -9,6 +9,7 @@ use App\Http\Controllers\PusherBeamsAuthController;
 use App\Http\Controllers\ScheduleController;
 use App\Models\Schedule;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::redirect('/', '/login');
 
