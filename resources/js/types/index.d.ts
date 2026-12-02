@@ -10,5 +10,6 @@ export type PageProps<
 > = T & {
     auth: {
         user: User;
+        can_manage_access: boolean;
     };
 };

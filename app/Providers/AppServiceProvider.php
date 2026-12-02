@@ -24,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::before(fn (User $user, string $ability): ?bool => $user->hasRole('Super Admin') ? true : null);
+        Gate::define('manage-access', fn (User $user): bool => $user->hasRole('Super Admin'));
 
         DevCommands::artisan('schedule:work', 'scheduler');
 

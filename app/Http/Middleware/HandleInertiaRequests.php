@@ -33,6 +33,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'auth' => [
                 'user' => fn () => $request->user(),
+                'can_manage_access' => fn (): bool => $request->user()?->can('manage-access') ?? false,
             ],
         ];
     }

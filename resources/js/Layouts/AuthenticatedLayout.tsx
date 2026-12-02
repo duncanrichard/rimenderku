@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { PropsWithChildren, ReactNode, useState } from 'react';
 
 import NotificationBell from '@/Components/NotificationBell';
@@ -10,6 +10,7 @@ const navigation = [
 ];
 
 export default function AuthenticatedLayout({ children, header }: PropsWithChildren<{ header?: ReactNode }>) {
+    const { auth } = usePage().props;
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const closeMenu = () => setIsMenuOpen(false);
 
@@ -25,6 +26,7 @@ export default function AuthenticatedLayout({ children, header }: PropsWithChild
                 </div>
                 <nav className="rimender-nav" aria-label="Menu utama">
                     {navigation.map((item) => <Link className="rimender-nav-link" href={route(item.route)} key={item.route} aria-current={route().current(item.route) ? 'page' : undefined} onClick={closeMenu}>{item.label}</Link>)}
+                    {auth.can_manage_access && <Link className="rimender-nav-link" href={route('access.roles.index')} aria-current={route().current('access.roles.*') ? 'page' : undefined} onClick={closeMenu}>Hak akses</Link>}
                 </nav>
                 <div className="rimender-sidebar-footer">
                     <Link className="rimender-nav-link" href={route('profile.edit')} aria-current={route().current('profile.*') ? 'page' : undefined} onClick={closeMenu}>Profil</Link>

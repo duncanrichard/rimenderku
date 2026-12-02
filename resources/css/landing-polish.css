@@ -1257,6 +1257,27 @@ button:focus-visible {
     font-size: .8125rem;
 }
 
+.access-roles-page { display: grid; gap: 1rem; max-width: 65rem; }
+.access-roles-header h1 { margin: .35rem 0; font-size: clamp(2.35rem, 4.6vw, 3.5rem); letter-spacing: -.04em; line-height: 1; }
+.access-roles-header > p:last-child { margin: 0; color: #485b50; }
+.access-role-create { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: end; max-width: 34rem; padding: 1rem; border: 1px solid #b7c4b4; background: var(--rimender-paper); }
+.access-role-create label { display: grid; gap: .35rem; color: #485b50; font-size: .8125rem; font-weight: 800; }
+.access-role-create input { min-height: 2.9rem; padding: .65rem .75rem; border: 1px solid #748476; border-radius: .4rem; background: #fff; color: var(--rimender-ink); font: inherit; }
+.access-role-create button, .access-role-card form > button { min-height: 2.9rem; padding: 0 .9rem; border: 1px solid #597a2b; background: var(--rimender-lime); color: var(--rimender-ink); cursor: pointer; font: inherit; font-size: .8125rem; font-weight: 800; }
+.access-role-create p { grid-column: 1 / -1; margin: 0; color: #9a3326; font-size: .8125rem; }
+.access-role-list { display: grid; gap: 1rem; }
+.access-role-card { padding: 1.1rem; border: 1px solid #b7c4b4; background: var(--rimender-paper); }
+.access-role-card > header { display: flex; justify-content: space-between; gap: 1rem; align-items: start; margin-bottom: 1rem; }
+.access-role-card h2 { margin: 0; font-size: 1.15rem; }.access-role-card header p { margin: .35rem 0 0; color: #485b50; font-size: .875rem; }
+.access-role-card header span { padding: .35rem .5rem; background: #e5f2c3; color: #294f23; font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.access-role-card fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
+.access-permission-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.access-permission-grid label { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .5rem .65rem; border: 1px solid #b7c4b4; background: #fff; color: #294f23; font-size: .8125rem; font-weight: 800; }
+.access-permission-grid input { width: 1rem; height: 1rem; accent-color: #597a2b; }
+.access-role-create input:focus-visible, .access-role-create button:focus-visible, .access-role-card button:focus-visible, .access-permission-grid label:has(input:focus-visible) { outline: 3px solid #294f23; outline-offset: 3px; }
+
+@media (max-width: 640px) { .access-role-create { grid-template-columns: 1fr; }.access-role-create button { width: 100%; }.access-permission-grid { grid-template-columns: 1fr; }.access-role-card > header { flex-direction: column; }.access-role-card header span { align-self: flex-start; } }
+
 .schedule-filter {
     width: min(100%, 50rem);
     padding: 1.1rem;

@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\MonthlyScheduleOccurrence;
+use App\Http\Controllers\AccessRoleController;
 use App\Http\Controllers\InAppNotificationController;
 use App\Http\Controllers\NoteAttachmentController;
 use App\Http\Controllers\NoteController;
@@ -32,6 +33,9 @@ Route::middleware('auth')->group(function () {
                 ->values(),
         ]);
     })->name('dashboard');
+    Route::get('access/roles', [AccessRoleController::class, 'index'])->name('access.roles.index');
+    Route::post('access/roles', [AccessRoleController::class, 'store'])->name('access.roles.store');
+    Route::put('access/roles/{role}/permissions', [AccessRoleController::class, 'updatePermissions'])->name('access.roles.permissions.update');
     Route::get('schedules/{schedule}/history', [ScheduleController::class, 'history'])->name('schedules.history');
     Route::post('schedules/{schedule}/payments', [ScheduleController::class, 'markPaid'])->name('schedules.payments.store');
     Route::post('schedules/send-filtered', [ScheduleController::class, 'sendFiltered'])->name('schedules.send-filtered');
