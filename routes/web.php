@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
     Route::get('schedules/{schedule}/history', [ScheduleController::class, 'history'])->name('schedules.history');
     Route::post('schedules/{schedule}/payments', [ScheduleController::class, 'markPaid'])->name('schedules.payments.store');
+    Route::post('schedules/send-filtered', [ScheduleController::class, 'sendFiltered'])->name('schedules.send-filtered');
     Route::resource('schedules', ScheduleController::class)->except('show');
     Route::get('/notifications/summary', [InAppNotificationController::class, 'summary'])->name('notifications.summary');
     Route::post('/notifications/mark-read', [InAppNotificationController::class, 'markRead'])->name('notifications.mark-read');

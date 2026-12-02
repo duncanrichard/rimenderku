@@ -9,6 +9,8 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Database\Seeders\SuperAdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -108,6 +110,70 @@ class ScheduleTest extends TestCase
 
         $response->assertRedirect(route('schedules.index'));
         $this->assertModelMissing($schedule);
+    }
+
+    public function test_schedule_list_filters_by_due_date_or_month_and_paginates_results(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-01-01 09:00:00', 'Asia/Jakarta'));
+        $user = $this->userWithSchedulePermissions();
+
+        Schedule::factory()->count(11)->for($user)->sequence(fn ($sequence) => [
+            'title' => 'Jadwal Januari '.($sequence->index + 1),
+            'scheduled_for' => '2026-01-15 09:00:00',
+        ])->create();
+        Schedule::factory()->for($user)->create([
+            'title' => 'Jadwal Februari',
+            'scheduled_for' => '2026-02-15 09:00:00',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('schedules.index', ['filter' => 'date', 'due_date' => '2026-01-15']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Schedules/Index')
+                ->has('schedules.data', 10)
+                ->where('schedules.pagination.total', 11)
+                ->where('schedules.pagination.last_page', 2)
+                ->where('filters.due_date', '2026-01-15'));
+
+        $this->actingAs($user)
+            ->get(route('schedules.index', ['filter' => 'month', 'due_month' => '2026-02']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('schedules.data', 1)
+                ->where('schedules.data.0.title', 'Jadwal Februari')
+                ->where('filters.due_month', '2026-02'));
+    }
+
+    public function test_user_can_manually_send_a_combined_filtered_schedule_summary(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-01-01 09:00:00', 'Asia/Jakarta'));
+        config()->set('services.fonnte.token', 'fonnte-test-token');
+        Http::preventStrayRequests();
+        Http::fake(['https://api.fonnte.com/send' => Http::response(['status' => true])]);
+        $user = $this->userWithSchedulePermissions();
+        Schedule::factory()->for($user)->create([
+            'title' => 'Domain',
+            'scheduled_for' => '2026-01-15 09:00:00',
+            'whatsapp_numbers' => ['081234567890', '081298765432'],
+        ]);
+        Schedule::factory()->for($user)->create([
+            'title' => 'Server',
+            'scheduled_for' => '2026-01-15 09:00:00',
+            'whatsapp_numbers' => ['081298765432', '081211111111'],
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('schedules.send-filtered'), ['filter' => 'date', 'due_date' => '2026-01-15'])
+            ->assertRedirect(route('schedules.index', ['filter' => 'date', 'due_date' => '2026-01-15']))
+            ->assertSessionHas('status', 'Ringkasan 2 jadwal telah dikirim ke 3 nomor WhatsApp.');
+
+        Http::assertSent(function (Request $request): bool {
+            return $request['target'] === '081234567890,081298765432,081211111111'
+                && str_contains($request['message'], '1. Domain (15/01/2026 09:00 WIB)')
+                && str_contains($request['message'], '2. Server (15/01/2026 09:00 WIB)');
+        });
+        $this->assertDatabaseCount('reminder_deliveries', 0);
     }
 
     public function test_schedule_history_lists_past_due_dates_and_delivery_statuses(): void

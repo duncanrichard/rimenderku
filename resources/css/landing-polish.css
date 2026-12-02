@@ -1257,6 +1257,190 @@ button:focus-visible {
     font-size: .8125rem;
 }
 
+.schedule-filter {
+    width: min(100%, 50rem);
+    padding: 1.1rem;
+    border: 1px solid #b7c4b4;
+    background: var(--rimender-paper);
+}
+
+.schedule-filter fieldset {
+    display: grid;
+    grid-template-columns: minmax(9.5rem, auto) minmax(12rem, 1fr) auto;
+    align-items: end;
+    column-gap: .75rem;
+    row-gap: .65rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.schedule-filter legend {
+    grid-column: 1 / -1;
+    margin-bottom: .1rem;
+    font-size: .875rem;
+    font-weight: 800;
+}
+
+.schedule-filter-mode,
+.schedule-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.schedule-filter button {
+    min-height: 2.9rem;
+    padding: 0 .85rem;
+    border: 1px solid #597a2b;
+    background: var(--rimender-paper);
+    color: #294f23;
+    cursor: pointer;
+    font: inherit;
+    font-size: .8125rem;
+    font-weight: 800;
+}
+
+.schedule-filter-mode { gap: 0; }
+
+.schedule-filter-mode button + button { margin-left: -1px; }
+
+.schedule-filter button:hover,
+.schedule-filter button:active,
+.schedule-filter button.is-active,
+.schedule-filter-actions button[type='submit'] {
+    background: var(--rimender-lime);
+    color: var(--rimender-ink);
+}
+
+.schedule-filter button:focus-visible,
+.schedule-filter input:focus-visible {
+    outline: 3px solid #294f23;
+    outline-offset: 3px;
+}
+
+.schedule-filter label {
+    display: grid;
+    gap: .35rem;
+    color: #485b50;
+    font-size: .8125rem;
+    font-weight: 800;
+}
+
+.schedule-filter input {
+    width: 100%;
+    min-height: 2.95rem;
+    padding: .65rem .75rem;
+    border: 1px solid #748476;
+    border-radius: .4rem;
+    background: #fff;
+    color: var(--rimender-ink);
+    font: inherit;
+}
+
+.schedule-filter-actions {
+    justify-content: flex-end;
+}
+
+.schedule-manual-send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    width: min(100%, 50rem);
+    padding: .9rem 1.1rem;
+    border: 1px solid #b7c4b4;
+    background: #f7faed;
+}
+
+.schedule-manual-send p {
+    max-width: 32rem;
+    margin: 0;
+    color: #485b50;
+    font-size: .875rem;
+    line-height: 1.45;
+}
+
+.schedule-manual-send button {
+    min-height: 2.9rem;
+    padding: 0 .95rem;
+    border: 1px solid #597a2b;
+    background: var(--rimender-lime);
+    color: var(--rimender-ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: .8125rem;
+    font-weight: 800;
+}
+
+.schedule-manual-send button:hover:not(:disabled),
+.schedule-manual-send button:active:not(:disabled) { background: #cde866; }
+
+.schedule-manual-send button:focus-visible {
+    outline: 3px solid #294f23;
+    outline-offset: 3px;
+}
+
+.schedule-manual-send button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.schedule-manual-send .schedule-manual-send-note {
+    width: 100%;
+    color: #7a3b2e;
+}
+
+@media (max-width: 700px) {
+    .schedule-filter {
+        width: 100%;
+        padding: .85rem;
+    }
+
+    .schedule-filter fieldset {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+        gap: .55rem;
+    }
+
+    .schedule-filter legend { grid-column: auto; }
+
+    .schedule-filter-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: .5rem;
+    }
+
+    .schedule-filter-actions button[type='submit'] { width: 100%; }
+
+    .schedule-filter-actions button:not([type='submit']) {
+        border-color: transparent;
+        background: transparent;
+        color: #485b50;
+        text-decoration: underline;
+        text-underline-offset: .2rem;
+    }
+
+    .schedule-manual-send {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .schedule-manual-send-summary { display: none; }
+
+    .schedule-manual-send button { width: 100%; }
+
+    .schedule-manual-send .schedule-manual-send-note {
+        margin-top: .45rem;
+        font-size: .8125rem;
+    }
+}
+
 .schedule-preview .schedule-preview-form {
     width: min(100%, 40rem);
     margin: 0;
